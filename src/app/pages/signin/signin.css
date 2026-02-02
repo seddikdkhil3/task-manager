@@ -1,0 +1,193 @@
+/* ===== Page Wrapper ===== */
+.signin-container,
+.register-container {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 32px;
+  background: var(--background-color);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+  animation: slideFade 0.6s ease;
+  border: 1px solid var(--border-color);
+}
+
+/* ===== Title ===== */
+h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 1.75rem;
+}
+
+/* ===== Form Group ===== */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+/* ===== Inputs ===== */
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+}
+
+.form-group input:hover {
+  border-color: var(--primary-color);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(17, 141, 255, 0.2);
+}
+
+/* ===== Errors ===== */
+.form-group small {
+  color: var(--danger-color);
+  font-size: 12px;
+}
+
+.field-error {
+  color: var(--danger-color);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  border-left: 4px solid var(--danger-color);
+}
+
+/* ===== Button ===== */
+button[type="submit"] {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(17, 141, 255, 0.35);
+}
+
+button[type="submit"]:disabled {
+  background: var(--text-lighter);
+  cursor: not-allowed;
+}
+
+/* ===== Divider ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+  gap: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.divider span {
+  color: var(--text-light);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ===== Google Sign In Button ===== */
+.google-signin-btn {
+  width: 100%;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.google-signin-btn:hover:not(:disabled) {
+  background-color: var(--surface-color);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(17, 141, 255, 0.2);
+}
+
+.google-signin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== Register Link ===== */
+.register-link {
+  text-align: center;
+  margin-top: 18px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.register-link a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* ===== Animation ===== */
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

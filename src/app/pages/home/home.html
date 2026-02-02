@@ -1,0 +1,120 @@
+<div class="home-container">
+  <section class="welcome-section">
+    <h1>{{ welcomeMessage() }}</h1>
+
+    @if (currentUser()) {
+      <p class="user-greeting">
+        Hello, {{ userName() }}!
+      </p>
+    }
+  </section>
+
+  <section class="tasks-section">
+    <div class="section-header">
+      <h2>Your Tasks</h2>
+      <button class="add-task-btn" (click)="showAddTaskForm()">+ Add Task</button>
+    </div>
+
+    <div class="tasks-placeholder">
+      @if (tasks().length > 0) {
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Task Name</th>
+                <th>Priority</th>
+                <th>Deadline</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (task of tasks(); track task.id) {
+              <tr [class.completed-row]="task.completed">
+                <td [class.completed-text]="task.completed">{{ task.name }}</td>
+                <td><span class="priority-badge" [class]="'priority-' + task.priority">{{ task.priority }}</span></td>
+                <td>{{ task.deadline }}</td>
+                <td class="description-cell">{{ task.description }}</td>
+                <td>
+                  <span [class]="'status-badge ' + (task.completed ? 'status-completed' : 'status-pending')">{{ task.completed ? 'Completed' : 'Pending' }}</span>
+                </td>
+                <td class="actions-cell">
+                  <button class="btn-toggle-status" [title]="task.completed ? 'Mark as Pending' : 'Mark as Done'" (click)="toggleTaskStatus(task)">{{ task.completed ? '↩' : '✓' }}</button>
+                  <button class="btn-edit" title="Edit task" (click)="showEditTaskForm(task)">✎</button>
+                  <button class="btn-delete" title="Delete task" (click)="deleteTask(task.id)">🗑</button>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>📋 No tasks yet. Create one to get started!</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+
+@if (showForm) {
+<div class="form-modal-overlay" (click)="showForm = false">
+  <form (ngSubmit)="addTask()" class="task-form" (click)="$event.stopPropagation()">
+    <div class="form-header">
+      <h3>{{ editingTaskId ? 'Edit Task' : 'Create New Task' }}</h3>
+      <button type="button" class="close-btn" (click)="showForm = false">&times;</button>
+    </div>
+
+    <div class="form-group">
+      <label for="taskName">Task Name *</label>
+      <input 
+        id="taskName"
+        type="text" 
+        placeholder="Enter task name" 
+        [(ngModel)]="taskName" 
+        name="taskName"
+        required 
+      />
+
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="priority">Priority</label>
+        <select id="priority" [(ngModel)]="priority" name="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="deadline">Deadline</label>
+        <input 
+          id="deadline"
+          type="date" 
+          [(ngModel)]="deadline" 
+          name="deadline" 
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description"
+        placeholder="Enter task description..." 
+        [(ngModel)]="description" 
+        name="description"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="showForm = false">Cancel</button>
+      <button type="submit" class="btn-submit">{{ editingTaskId ? 'Update Task' : 'Create Task' }}</button>
+    </div>
+  </form>
+</div>
+}
